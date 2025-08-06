@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompts Maneiros</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* gray-100 */
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        /* Simple transition for card hover */
+        .prompt-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .prompt-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">Prompts Maneiros</h1>
+            <p class="mt-2 text-lg text-gray-600">Encontre, copie e use os prompts mais maneiros para suas tarefas. </br> Criado por Mané Brasil</p>
+        </header>
+
+        <!-- Prompts Container -->
+        <div id="prompts-container" class="space-y-10">
+            <!-- As categorias e os prompts serão inseridos aqui pelo JavaScript -->
+        </div>
+
+    </div>
+
+    <script>
+        // Dados extraídos do arquivo CSV e das imagens fornecidas
+        const promptData = [
+            {
+                category: "Comunicação e Marketing",
+                prompts: [
+                    {
+                        title: "Resumo de Insights de Artigos",
+                        purpose: "Extrair e listar os principais insights de um artigo ou relatório.",
+                        prompt: 'Leia o texto abaixo e faça uma lista clara e concisa dos 5 principais insights. Adicione um breve contexto para cada insight: "[texto]"'
+                    },
+                    {
+                        title: "Revisão Ortográfica e Gramatical",
+                        purpose: "Corrigir erros ortográficos e ajustar a gramática, explicando as correções feitas.",
+                        prompt: 'Faça a revisão ortográfica e gramatical do texto abaixo. Liste as alterações feitas e explique os motivos: "[texto]"'
+                    },
+                    {
+                        title: "Mudança de Tom de Voz",
+                        purpose: "Ajustar o tom de um texto para se adequar a um público ou contexto específico.",
+                        prompt: 'Reescreva o texto abaixo com um tom de voz [casual/profissional/informal/entusiasmado] para [descrição do público]: "[texto]"'
+                    },
+                    {
+                        title: "Template de E-mail",
+                        purpose: "Criar um modelo de e-mail adaptado ao tom de voz e público desejados.",
+                        prompt: "Crie um e-mail com um tom [profissional/acolhedor] direcionado a [clientes corporativos/compradores de imóveis]. O objetivo é informar sobre o lançamento de um novo empreendimento. Adicione uma chamada para ação clara."
+                    },
+                    {
+                        title: "Post no LinkedIn",
+                        purpose: "Transformar um artigo ou ideia em um post envolvente para o LinkedIn.",
+                        prompt: 'Leia o artigo abaixo e crie um post para o LinkedIn com no máximo 5 parágrafos. Use emojis para deixar o post mais dinâmico e adicione 3 hashtags relevantes no final: "[texto]"'
+                    },
+                    {
+                        title: "Geração de Títulos Chamativos",
+                        purpose: "Criar títulos impactantes para atrair a atenção do público.",
+                        prompt: 'Crie 10 sugestões de títulos chamativos para o texto abaixo. Eles devem ser curtos e focados em [impacto emocional/curiosidade]: "[texto]"'
+                    },
+                    {
+                        title: "Criação de Nomes para Produtos",
+                        purpose: "Gerar ideias criativas de nomes para produtos ou serviços.",
+                        prompt: 'Pense em 10 nomes criativos para um [produto/serviço] que será comercializado para [descrição do público]. Adicione um breve comentário explicando o conceito de cada nome.'
+                    },
+                    {
+                        title: "Estratégias de Marketing",
+                        purpose: "Sugerir ideias criativas para campanhas de marketing baseadas em um objetivo ou verba definida.",
+                        prompt: 'Eu tenho [verba] e quero divulgar um [produto/serviço]. Quais estratégias de marketing criativas e eficazes você recomendaria para alcançar [objetivo desejado]?'
+                    },
+                    {
+                        title: "Campanha nas Redes Sociais",
+                        purpose: "Planejar uma campanha específica para redes sociais com base no público-alvo.",
+                        prompt: 'Crie uma estratégia para uma campanha no Instagram e no TikTok voltada para [jovens compradores de imóveis]. Inclua ideias para posts, stories e conteúdos interativos.'
+                    },
+                    {
+                        title: "Histórias Inspiradoras",
+                        purpose: "Criar histórias ou narrativas baseadas em eventos reais ou cenários imaginários para engajamento emocional.",
+                        prompt: 'Crie uma história inspiradora sobre [compra de um primeiro imóvel/mudança para uma nova cidade]. Ela deve engajar emocionalmente o público-alvo e destacar os benefícios do nosso serviço.'
+                    },
+                    {
+                        title: "Sugestão de Conteúdo para Blog",
+                        purpose: "Gerar ideias de temas relevantes para o blog corporativo, visando atrair o público-alvo.",
+                        prompt: 'Sugira 5 temas para artigos de blog que atraiam potenciais clientes interessados em [assunto específico]. Inclua títulos atrativos e uma breve descrição para cada tema.'
+                    },
+                    {
+                        title: "Planejamento de Eventos",
+                        purpose: "Sugerir ideias para eventos que promovam produtos ou serviços de forma inovadora.",
+                        prompt: 'Olá, eu trabalho com [explicação e contexto do negócio]. Proponha 3 ideias de eventos criativos para o lançamento de um novo produto ou serviço. Considere atividades que engajem o público-alvo e destaquem os diferenciais da oferta.'
+                    },
+                    {
+                        title: "Estratégia de E-mail Marketing",
+                        purpose: "Desenvolver uma sequência de e-mails para nutrir leads em potencial.",
+                        prompt: 'Olá, eu trabalho com [explicação e contexto do negócio]. Elabore uma sequência de 3 e-mails para nutrir leads que demonstraram interesse em nossos produtos ou serviços. Cada e-mail deve abordar um aspecto diferente, como benefícios, depoimentos de clientes e detalhes exclusivos.'
+                    },
+                    {
+                        title: "Desenvolvimento de Slogans",
+                        purpose: "Criar slogans impactantes para campanhas publicitárias.",
+                        prompt: 'Crie 5 slogans cativantes para a campanha de lançamento de um novo produto ou serviço, destacando [principais valores ou diferenciais].'
+                    },
+                    {
+                        title: "Storytelling para Marcas",
+                        purpose: "Desenvolver narrativas que conectem emocionalmente a marca com o público-alvo.",
+                        prompt: 'Crie uma narrativa envolvente que conecte a história da marca com os sonhos e objetivos do público-alvo, destacando valores e compromissos com a qualidade.'
+                    }
+                ]
+            },
+            {
+                category: "Análise e Planejamento Estratégico",
+                prompts: [
+                    {
+                        title: "Resumo de Insights de Relatórios",
+                        purpose: "Extrair os principais insights de relatórios para auxiliar na tomada de decisão.",
+                        prompt: 'Leia o relatório abaixo e resuma os 5 principais insights. Explique brevemente como cada insight pode influenciar as decisões estratégicas: "[relatório em texto ou em PDF]"'
+                    },
+                    {
+                        title: "Resumo de Artigo Científico",
+                        purpose: "Criar um resumo estruturado de um artigo científico anexado.",
+                        prompt: 'Faça um resumo de até 700 palavras do artigo científico anexado. Por favor, estruture o resumo abordando a pergunta de pesquisa, a metodologia utilizada e os principais resultados encontrados.'
+                    },
+                    {
+                        title: "Análise de Riscos",
+                        purpose: "Identificar possíveis riscos e propor ações para mitigá-los em um projeto.",
+                        prompt: 'Analise o projeto descrito abaixo e identifique os principais riscos. Sugira ações práticas para mitigar cada risco: "[descrição do projeto ou PDF do projeto]"'
+                    },
+                    {
+                        title: "Planejamento Estratégico",
+                        purpose: "Criar um plano estratégico detalhado para alcançar um objetivo.",
+                        prompt: 'Desenvolva um plano estratégico para alcançar o [objetivo descrito abaixo]. Inclua etapas principais, prazos e métricas para medir o sucesso: "[objetivo]"'
+                    },
+                    {
+                        title: "Análise de Tendências de Mercado",
+                        purpose: "Identificar tendências em um setor específico e sugerir como aproveitá-las.",
+                        prompt: 'Quais são as tendências mais relevantes no setor [especifique o setor] atualmente? Como podemos ajustar nossa estratégia para aproveitar essas tendências?'
+                    },
+                    {
+                        title: "Modelagem Financeira",
+                        purpose: "Criar um modelo financeiro básico para planejamento de custos e receitas.",
+                        prompt: 'Desenvolva um modelo financeiro para o projeto descrito abaixo, incluindo projeções de custos, receitas e retorno esperado: "[descrição do projeto ou PDF do projeto]"'
+                    },
+                    {
+                        title: "Avaliação de Concorrentes",
+                        purpose: "Comparar estratégias e posicionamento de concorrentes diretos.",
+                        prompt: 'Compare as estratégias de marketing e posicionamento dos seguintes concorrentes. Identifique pontos fortes, fracos e possíveis oportunidades: "[lista de concorrentes]"'
+                    },
+                    {
+                        title: "Projeção de Cenários",
+                        purpose: "Simular cenários futuros para planejamento de longo prazo.",
+                        prompt: 'Simule três cenários futuros (otimista, realista e pessimista) para o projeto descrito abaixo. Explique como cada cenário pode impactar o resultado final: "[descrição do projeto]"'
+                    },
+                    {
+                        title: "Análise SWOT",
+                        purpose: "Avaliar as forças, fraquezas, oportunidades e ameaças de um projeto ou negócio.",
+                        prompt: 'Realize uma análise SWOT para o projeto descrito abaixo. Liste as forças, fraquezas, oportunidades e ameaças e explique como cada fator pode influenciar a estratégia: "[descrição do projeto ou negócio]"'
+                    },
+                    {
+                        title: "Roadmap de Implementação",
+                        purpose: "Criar um roadmap detalhado para a implementação de um projeto ou estratégia.",
+                        prompt: 'Desenvolva um roadmap de implementação para o projeto descrito abaixo, dividindo as etapas em prazos curtos, médios e longos. Inclua responsáveis por cada etapa e metas claras: "[descrição do projeto]"'
+                    },
+                    {
+                        title: "Benchmarking",
+                        purpose: "Identificar as melhores práticas do mercado e sugerir como aplicá-las.",
+                        prompt: 'Quais são as melhores práticas no setor [especifique o setor] que podem ser adaptadas para nossa estratégia? Explique como essas práticas podem ser implementadas de forma eficaz.'
+                    },
+                    {
+                        title: "Gestão de Stakeholders",
+                        purpose: "Sugerir estratégias para engajar e alinhar stakeholders em um projeto.",
+                        prompt: 'Proponha estratégias para engajar os principais stakeholders no projeto descrito abaixo. Inclua formas de comunicar os objetivos e alinhar expectativas: "[descrição do projeto e stakeholders]"'
+                    },
+                    {
+                        title: "Criação de Personas",
+                        purpose: "Desenvolver perfis detalhados de clientes ideais para direcionar estratégias de marketing.",
+                        prompt: 'Olá, eu trabalho com [explicação e contexto do negócio]. Crie 3 personas detalhadas representando os principais perfis de clientes. Inclua informações demográficas, interesses, desafios e objetivos relacionados ao produto ou serviço oferecido.'
+                    }
+                ]
+            },
+            {
+                category: "Educação e Aprendizagem",
+                prompts: [
+                    {
+                        title: "Explicador de Conceitos Complexos",
+                        purpose: "Simplificar um tópico difícil para um público específico.",
+                        prompt: 'Explique [a teoria da relatividade] como se eu tivesse [15 anos], usando analogias simples.'
+                    },
+                    {
+                        title: "Criador de Plano de Estudos",
+                        purpose: "Estruturar um plano de aprendizagem para uma nova habilidade ou assunto.",
+                        prompt: 'Crie um plano de estudos de 30 dias para aprender o básico de [Python para análise de dados]. Divida por semanas e sugira recursos.'
+                    },
+                    {
+                        title: "Tutor Socrático",
+                        purpose: "Aprofundar o entendimento de um tema através de perguntas e debates.",
+                        prompt: 'Atue como um tutor socrático e me faça perguntas para aprofundar meu entendimento sobre [o conceito de livre-arbítrio].'
+                    },
+                    {
+                        title: "Gerador de Quiz",
+                        purpose: "Criar testes para avaliar o conhecimento sobre um determinado assunto.",
+                        prompt: 'Crie um quiz com 5 perguntas de múltipla escolha sobre [a história da Roma Antiga] para testar meu conhecimento.'
+                    },
+                    {
+                        title: "Resumidor por Pontos-Chave",
+                        purpose: "Extrair os pontos mais importantes de um texto longo ou denso em um formato de lista.",
+                        prompt: 'Leia o texto anexado sobre [a Revolução Francesa] e resuma os 5 pontos-chave mais importantes que eu preciso saber. Seja direto e conciso.'
+                    },
+                    {
+                        title: "Ferramenta de Brainstorming",
+                        purpose: "Gerar ideias e diferentes ângulos para um projeto, redação ou trabalho.",
+                        prompt: 'Preciso escrever uma redação sobre [o impacto da inteligência artificial no mercado de trabalho]. Faça um brainstorming de possíveis argumentos, contra-argumentos e exemplos que eu poderia usar.'
+                    },
+                    {
+                        title: "Professor de Idiomas",
+                        purpose: "Praticar conversação, obter correções e tirar dúvidas sobre um novo idioma.",
+                        prompt: 'Atue como um professor de [inglês]. Vamos ter uma pequena conversa sobre [viagens]. Por favor, corrija meus erros de gramática e sugira formas mais naturais de dizer as coisas.'
+                    },
+                    {
+                        title: "Analisador de Personagem Literário",
+                        purpose: "Ajudar a analisar as motivações, o desenvolvimento e o simbolismo de um personagem de livro.",
+                        prompt: 'Analise o personagem [Capitú] do livro [Dom Casmurro]. Discuta suas principais características, motivações e como ela evolui ao longo da história. Explore também as diferentes interpretações sobre ela.'
+                    },
+                    {
+                        title: "Simulador de Debate",
+                        purpose: "Treinar a argumentação defendendo um ponto de vista específico sobre um tema.",
+                        prompt: 'Vamos simular um debate. O tema é: [a semana de trabalho de 4 dias deveria ser implementada?]. Eu vou defender o lado [a favor/contra]. Atue como meu oponente, apresentando argumentos fortes para o outro lado para que eu possa treinar minha capacidade de refutação.'
+                    }
+                ]
+            },
+            {
+                category: "Ferramentas para Trabalho com Dados",
+                prompts: [
+                    {
+                        title: "Fórmulas Básicas no Excel",
+                        purpose: "Criar fórmulas básicas para cálculos e manipulação de dados.",
+                        prompt: 'Preciso de uma fórmula no Excel que calcule a soma dos valores na coluna A, mas apenas para linhas em que a coluna B tenha o valor "Vendas". Qual fórmula devo usar?'
+                    },
+                    {
+                        title: "Fórmulas Avançadas no Excel",
+                        purpose: "Desenvolver fórmulas avançadas para análises específicas.",
+                        prompt: 'Crie uma fórmula no Excel que calcule o total das vendas (coluna C) para produtos da categoria "Eletrônicos" (coluna B) vendidos no mês de janeiro (coluna D).'
+                    },
+                    {
+                        title: "Automação com Macros no Excel",
+                        purpose: "Gerar código VBA para automatizar tarefas repetitivas.",
+                        prompt: 'Escreva um código VBA que copie dados da aba "Entrada" para a aba "Relatório", mantendo apenas linhas em que a coluna "Status" seja igual a "Concluído".'
+                    },
+                    {
+                        title: "Formatação Condicional",
+                        purpose: "Criar regras de formatação condicional para destacar informações importantes.",
+                        prompt: 'Como criar uma regra de formatação condicional no Excel para destacar em vermelho todas as células na coluna D que têm valores acima de 10.000?'
+                    },
+                    {
+                        title: "Criação de Funções em Python",
+                        purpose: "Criar uma função em Python para resolver um problema específico.",
+                        prompt: 'Crie uma função em Python que resolva o problema descrito abaixo. Inclua comentários explicando cada etapa e sugestões de como executar o código: "[descrição do problema]"'
+                    },
+                    {
+                        title: "Manipulação de Dados em CSV",
+                        purpose: "Transformar dados brutos em um arquivo CSV bem estruturado.",
+                        prompt: 'Escreva um código em Python que organize as informações abaixo em um arquivo CSV. Certifique-se de incluir cabeçalhos de coluna claros e instruções de execução: "[dados]"'
+                    },
+                    {
+                        title: "Visualização de Dados em Python",
+                        purpose: "Criar gráficos em Python para interpretar informações de maneira visual.",
+                        prompt: 'Gere um código em Python usando Matplotlib para criar gráficos a partir dos dados abaixo. Inclua pelo menos três tipos de gráficos (linha, barra, pizza) e instruções para executá-lo: "[dados]"'
+                    },
+                    {
+                        title: "Análise Estatística Básica",
+                        purpose: "Realizar cálculos estatísticos simples, como média e variância.",
+                        prompt: 'Escreva um código em Python que calcule a média, a mediana, a variância e o desvio padrão dos dados fornecidos. Explique brevemente os resultados e sua interpretação: "[dados]"'
+                    },
+                    {
+                        title: "Consulta de Banco de Dados",
+                        purpose: "Gerar consultas SQL para extrair dados de um banco de dados.",
+                        prompt: 'Escreva uma consulta SQL que extraia informações específicas do banco de dados abaixo. Certifique-se de incluir filtros e agrupamentos relevantes: "[descrição do banco e estrutura de tabelas]"'
+                    }
+                ]
+            },
+            {
+                category: "Saúde e Bem-Estar",
+                prompts: [
+                    {
+                        title: "Plano de Refeições Personalizado",
+                        purpose: "Criar um plano de refeições semanal com base em metas, preferências e culinária local.",
+                        prompt: 'Crie um plano de refeições de 7 dias para [perda de peso/ganho de massa muscular]. Moro em [cidade], [país], e gostaria de pratos que usem ingredientes locais. Minhas preferências são [comida vegetariana/low-carb] e não gosto de [listar alimentos]. Tenho [30 minutos] para preparar o almoço. Inclua café da manhã, almoço, jantar e dois lanches.'
+                    },
+                    {
+                        title: "Rotina de Treino Personalizada",
+                        purpose: "Desenvolver um plano de treino com base no físico atual e objetivos.",
+                        prompt: 'Desenvolva uma rotina de treino de 4 semanas. Meu objetivo é [melhorar o condicionamento/ganhar força/perder gordura]. Meu físico atual é [descrever tipo físico, pode-se basear em uma imagem de referência]. Tenho acesso a [halteres, elásticos/apenas peso corporal] e posso treinar [3] vezes por semana.'
+                    },
+                    {
+                        title: "Lista de Compras Saudável",
+                        purpose: "Gerar uma lista de compras organizada para seguir um plano alimentar.",
+                        prompt: 'Com base em um plano de refeições para [emagrecimento], crie uma lista de compras detalhada para a semana, organizada por seções (frutas, vegetais, proteínas, grãos).'
+                    },
+                    {
+                        title: "Adaptação de Treino para Viagem",
+                        purpose: "Modificar uma rotina de exercícios para ser feita com poucos recursos, como em uma viagem.",
+                        prompt: 'Adapte minha rotina de treino, que inclui [agachamento com barra, supino], para uma versão que eu possa fazer em um quarto de hotel usando apenas o peso corporal e um elástico de resistência.'
+                    },
+                    {
+                        title: "Ideias de Lanches Saudáveis",
+                        purpose: "Obter sugestões de lanches rápidos, saudáveis e alinhados a um objetivo.",
+                        prompt: 'Me dê 5 ideias de lanches saudáveis e ricos em proteína com menos de 200 calorias. Eles precisam ser fáceis de preparar e levar para o trabalho.'
+                    },
+                    {
+                        title: "Plano de Hidratação Diária",
+                        purpose: "Estabelecer um plano para garantir a ingestão de água adequada ao longo do dia.",
+                        prompt: 'Com base no meu peso de [seu peso] kg e nível de atividade [leve/moderado/intenso], crie um plano de hidratação diário. Inclua lembretes e dicas para atingir a meta.'
+                    },
+                    {
+                        title: "Correção de Postura no Exercício",
+                        purpose: "Obter dicas e instruções para executar um exercício com a forma correta e evitar lesões.",
+                        prompt: 'Explique a forma correta de executar um [agachamento livre]. Descreva os erros mais comuns e como corrigi-los para garantir a segurança e a eficácia do exercício.'
+                    },
+                    {
+                        title: "Refeição Pós-Treino Otimizada",
+                        purpose: "Sugerir refeições pós-treino personalizadas para otimizar a recuperação.",
+                        prompt: 'Sugira 3 opções de refeição pós-treino. Meu treino foi de [musculação/corrida/HIIT] com duração de [minutos]. Meu objetivo é [recuperação muscular/reposição de energia]. Tenho as seguintes restrições/preferências alimentares: [vegetariano/sem glúten/etc.].'
+                    }
+                ]
+            },
+            {
+                category: "Prompts Lúdicos",
+                prompts: [
+                    {
+                        title: "Consultor de Viagens no Tempo",
+                        purpose: "Explorar cenários hipotéticos de viagens no tempo e suas consequências.",
+                        prompt: 'Atue como um consultor especialista em física, filosofia e ficção científica. Quero analisar as implicações de uma viagem no tempo. O cenário é: [descreva o cenário, ex.: Volto para 1900 e, sem querer, impeço a invenção do avião]. Detalhe as possíveis consequências, paradoxos e questões éticas envolvidas.'
+                    },
+                    {
+                        title: "Intérprete de Sonhos",
+                        purpose: "Decifrar o simbolismo e as narrativas presentes nos sonhos do usuário.",
+                        prompt: 'Atue como um profundo conhecedor de simbolismo e interpretação de sonhos. Quero que analise os símbolos, emoções e a narrativa do meu sonho: [descreva o sonho em detalhes]. Ofereça possíveis interpretações e me ajude a refletir sobre o que ele pode significar para mim.'
+                    },
+                    {
+                        title: "Chef Criativo",
+                        purpose: "Criar receitas personalizadas com base nos ingredientes disponíveis e restrições alimentares.",
+                        prompt: 'Você é um chef criativo. Os ingredientes que tenho em casa são: [liste os ingredientes]. Minhas restrições/preferências são: [descreva, ex.: sem glúten, vegetariano]. Sugira algumas receitas criativas e deliciosas, com uma breve descrição, os ingredientes necessários e um passo a passo simples.'
+                    },
+                    {
+                        title: "Criador de Neologismos",
+                        purpose: "Fundir duas palavras para criar um novo termo com um significado único.",
+                        prompt: 'Sua especialidade é criar neologismos (palavras novas). Quero fundir as palavras "[palavra 1]" e "[palavra 2]" para expressar a ideia de [descreva o conceito]. Me dê algumas opções criativas.'
+                    },
+                    {
+                        title: "Conselheiro para Dilemas Éticos",
+                        purpose: "Ajudar o usuário a analisar dilemas éticos complexos sob diferentes perspectivas.",
+                        prompt: 'Atue como um conselheiro para dilemas éticos. Estou diante de uma situação complexa: [descreva o dilema ético detalhadamente]. Ajude-me a analisar o problema, identificando os princípios éticos em jogo, explorando diferentes pontos de vista e considerando as possíveis consequências de cada ação.'
+                    },
+                    {
+                        title: "Mestre de Trivia",
+                        purpose: "Criar perguntas desafiadoras de conhecimentos gerais e dar dicas para a resposta.",
+                        prompt: 'Você é um mestre de trivia. Elabore uma pergunta desafiadora sobre [especifique o tema, ex.: mitologia grega]. Se eu não souber a resposta, me dê uma série de 3 dicas, da mais sutil à mais direta.'
+                    },
+                    {
+                        title: "Criador de Trava-línguas",
+                        purpose: "Elaborar trava-línguas criativos e difíceis de pronunciar.",
+                        prompt: 'Crie um trava-língua original e divertido. O desafio é que seja difícil de falar rápido, mas que também seja engraçado. Use e abuse de aliterações e rimas.'
+                    },
+                    {
+                        title: "Antropólogo de Outro Mundo",
+                        purpose: "Analisar a cultura humana pela perspectiva de um observador alienígena.",
+                        prompt: 'Assuma a persona de um antropólogo alienígena que estuda os humanos. Analise o seguinte costume da nossa sociedade com um olhar completamente de fora: [descreva o costume ou aspecto, ex.: o conceito de animal de estimação]. Apresente suas observações e hipóteses como se estivesse relatando para seu planeta natal.'
+                    },
+                    {
+                        title: "Simulador de Ficção Científica",
+                        purpose: "Explorar cenários de ficção científica, discutindo seus desafios e implicações.",
+                        prompt: 'Vamos simular um cenário de ficção científica. A premissa é: [descreva o cenário, ex.: um futuro onde a humanidade colonizou Marte, mas perdeu contato com a Terra]. Discuta comigo os principais desafios tecnológicos, sociais e éticos que surgiriam e me ajude a pensar em soluções.'
+                    }
+                ]
+            },
+            {
+                category: "Desenvolvimento Pessoal e Carreira",
+                prompts: [
+                    {
+                        title: "Simulação de Entrevista",
+                        purpose: "Simular uma entrevista de emprego para praticar respostas e melhorar a confiança.",
+                        prompt: "Simule uma entrevista para o cargo de [descrição do cargo]. Faça perguntas desafiadoras com foco em [habilidades ou competências específicas]."
+                    },
+                    {
+                        title: "Gerenciamento de Estresse",
+                        purpose: "Sugerir estratégias práticas para lidar com o estresse no dia a dia.",
+                        prompt: "Estou lidando com estresse causado por [razão do estresse, ex.: prazos apertados ou sobrecarga]. Quais são 3 estratégias práticas e imediatas para gerenciar isso?"
+                    },
+                    {
+                        title: "Organização de Hábitos",
+                        purpose: "Criar um plano para estabelecer e manter novos hábitos positivos.",
+                        prompt: "Quero criar o hábito de [descrever hábito, ex.: ler 30 minutos por dia]. Me ajude a planejar como incorporá-lo na minha rotina e superar possíveis obstáculos."
+                    },
+                    {
+                        title: "Autoavaliação Profissional",
+                        purpose: "Orientar na reflexão sobre pontos fortes e áreas de melhoria no trabalho.",
+                        prompt: "Quero refletir sobre meu desempenho no trabalho. Aqui estão minhas principais atividades: [lista de atividades]. Como posso estruturar uma autoavaliação que destaque minhas forças e identifique áreas para melhorar?"
+                    },
+                    {
+                        title: "Motivação e Produtividade",
+                        purpose: "Sugerir formas de aumentar a motivação e produtividade no trabalho.",
+                        prompt: "Estou me sentindo desmotivado por [razão específica, ex.: falta de reconhecimento]. Quais práticas ou estratégias podem me ajudar a recuperar meu foco e aumentar minha produtividade?"
+                    }
+                ]
+            }
+        ];
+
+        const promptsContainer = document.getElementById('prompts-container');
+
+        /**
+         * Renderiza todos os prompts na tela.
+         */
+        const renderPrompts = () => {
+            promptsContainer.innerHTML = '';
+
+            promptData.forEach(category => {
+                const categorySection = document.createElement('section');
+
+                const categoryTitle = document.createElement('h2');
+                categoryTitle.className = 'text-2xl font-bold text-gray-800 mb-6 pb-2 border-b-2 border-indigo-200';
+                categoryTitle.textContent = category.category;
+                categorySection.appendChild(categoryTitle);
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+
+                category.prompts.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'prompt-card bg-white rounded-xl shadow-md overflow-hidden flex flex-col';
+                    
+                    const cardContent = `
+                        <div class="p-6 flex-grow">
+                            <h3 class="text-xl font-semibold text-gray-900">${p.title}</h3>
+                            <p class="mt-2 text-gray-600">${p.purpose}</p>
+                        </div>
+                        <div class="p-6 bg-gray-50 border-t border-gray-200">
+                            <div class="relative">
+                                <pre class="bg-gray-200 text-gray-700 rounded-lg p-4 text-sm whitespace-pre-wrap font-mono overflow-x-auto"><code>${p.prompt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</code></pre>
+                                <button class="copy-btn absolute top-2 right-2 bg-indigo-500 text-white p-2 rounded-lg hover:bg-indigo-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition" title="Copiar Prompt">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    card.innerHTML = cardContent;
+                    grid.appendChild(card);
+                });
+
+                categorySection.appendChild(grid);
+                promptsContainer.appendChild(categorySection);
+            });
+        };
+
+        /**
+         * Lida com o clique no botão de copiar.
+         * @param {Event} e - O objeto do evento.
+         */
+        const handleCopyClick = (e) => {
+            const button = e.target.closest('.copy-btn');
+            if (!button) return;
+
+            const pre = button.previousElementSibling;
+            const textToCopy = pre.querySelector('code').innerText;
+
+            // Usa a API Clipboard para uma cópia segura
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                // Feedback visual para o usuário
+                const originalIcon = button.innerHTML;
+                button.innerHTML = `
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                `;
+                button.classList.remove('bg-indigo-500', 'hover:bg-indigo-600');
+                button.classList.add('bg-green-500');
+
+                setTimeout(() => {
+                    button.innerHTML = originalIcon;
+                    button.classList.remove('bg-green-500');
+                    button.classList.add('bg-indigo-500', 'hover:bg-indigo-600');
+                }, 2000);
+            }).catch(err => {
+                console.error('Falha ao copiar texto: ', err);
+                // Fallback para navegadores mais antigos
+                try {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = textToCopy;
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                    // Dispara o mesmo feedback visual
+                    const originalIcon = button.innerHTML;
+                    button.innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    `;
+                    setTimeout(() => {
+                        button.innerHTML = originalIcon;
+                    }, 2000);
+                } catch (e) {
+                    console.error('Fallback de cópia também falhou', e);
+                    alert("Não foi possível copiar o prompt.");
+                }
+            });
+        };
+
+        // Event Listeners
+        promptsContainer.addEventListener('click', handleCopyClick);
+
+        // Renderização inicial
+        document.addEventListener('DOMContentLoaded', () => renderPrompts());
+
+    </script>
+</body>
+</html>
